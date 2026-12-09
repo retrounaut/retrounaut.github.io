@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Heorhii Sashniev – QA Engineer</title>
+<meta name="claude:search" content="A Windows 95 themed personal portfolio: a teal desktop with icons, draggable windows, a taskbar with clock and a Start menu. Open the icons to read about the owner, experience, skills, projects and a contact form. Retro operating system portfolio, similar to a Windows 95 or desktop OS website.">
+<style>
+:root{
+  --desk:#008080;--face:#c0c0c0;--hi:#ffffff;--lo:#808080;--dk:#000000;--title:#000080;--title-off:#808080;--text:#000000;
+  color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;background:var(--desk);color:var(--text);font:13px/1.4 Tahoma,"MS Sans Serif",Verdana,Arial,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit}
+.raised{background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px var(--lo),inset 1px 1px #dfdfdf}
+.sunken{background:#fff;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);box-shadow:inset 1px 1px var(--dk)}
+.btn{background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px var(--lo);padding:3px 14px;cursor:pointer;text-decoration:none;display:inline-block;color:var(--text)}
+.btn:active,.btn.on{border-color:var(--dk) var(--hi) var(--hi) var(--dk);box-shadow:inset 1px 1px var(--lo)}
+.btn:focus-visible,.icon:focus-visible,.menu button:focus-visible{outline:1px dotted var(--dk);outline-offset:-5px}
+#desk{position:absolute;inset:0 0 34px 0;overflow:hidden}
+.icons{display:flex;flex-direction:column;flex-wrap:wrap;gap:6px;height:100%;align-content:flex-start;padding:10px;position:relative}
+.icon{width:82px;background:none;border:0;padding:4px;text-align:center;color:#fff;cursor:default}
+.icon b{display:block;font-size:34px;line-height:1.2;font-weight:400}
+.icon span{display:inline-block;padding:0 2px}
+.icon.sel span{background:var(--title);outline:1px dotted #ff0}
+.win{position:absolute;padding:2px;display:flex;flex-direction:column;max-width:calc(100vw - 8px);max-height:calc(100% - 8px)}
+.bar{display:flex;align-items:center;justify-content:space-between;background:var(--title-off);color:var(--face);padding:2px 3px;font-weight:700;touch-action:none;cursor:default}
+.win.act .bar{background:linear-gradient(90deg,var(--title),#1084d0);color:#fff}
+.bar .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .c{display:flex;gap:2px}
+.bar button{width:18px;height:16px;padding:0;line-height:1;font-size:11px;font-weight:700;color:var(--text);background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);cursor:pointer}
+.body{margin-top:2px;overflow:auto;user-select:text;-webkit-user-select:text;flex:1}
+.doc{padding:10px 12px;font-size:13px;line-height:1.5;color:var(--text)}
+.doc h2{font-size:16px;margin:0 0 4px}.doc h3{font-size:13px;margin:12px 0 0}
+.doc p{margin:4px 0}.doc ul{margin:4px 0;padding-left:20px}.doc small{color:#555}
+.doc a{color:#0000ee}
+.prog{display:flex;align-items:center;gap:8px;margin:5px 0}.prog i{flex:0 0 110px;font-style:normal}
+.prog u{flex:1;height:16px;padding:2px;text-decoration:none;display:flex;gap:2px}
+.prog u s{width:9px;background:var(--title)}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;padding:10px}
+.files div{text-align:center;padding:4px}.files b{font-size:30px;display:block;font-weight:400}
+.form label{display:block;margin:6px 0 2px}.form input,.form textarea{width:100%;font:inherit;padding:3px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);background:#fff;color:var(--text);box-shadow:inset 1px 1px var(--dk)}
+#tb{position:fixed;left:0;right:0;bottom:0;height:calc(34px + env(safe-area-inset-bottom,0px));padding:3px 3px calc(3px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;align-items:center;z-index:9999;border-width:2px 0 0;border-color:var(--hi);box-shadow:none}
+#start{font-weight:700;display:flex;gap:5px;align-items:center;padding:2px 8px}
+#tasks{flex:1;display:flex;gap:3px;overflow:hidden}
+#tasks .btn{flex:0 1 150px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;padding:2px 8px}
+#clock{padding:3px 10px;font-size:12px}
+.menu{position:fixed;left:3px;bottom:calc(36px + env(safe-area-inset-bottom,0px));width:210px;display:none;z-index:10000;padding:3px 3px 3px 28px;background:var(--face)}
+.menu::before{content:"Portfolio 95";position:absolute;left:2px;top:2px;bottom:2px;width:24px;background:linear-gradient(0deg,var(--title),#1084d0);color:#fff;font-weight:700;writing-mode:vertical-rl;transform:rotate(180deg);padding:6px 2px;font-size:16px}
+.menu.show{display:block}
+.menu button{display:flex;gap:10px;width:100%;background:none;border:0;padding:7px 8px;text-align:left;cursor:pointer;align-items:center}
+.menu button:hover{background:var(--title);color:#fff}
+.menu hr{border:0;border-top:1px solid var(--lo);border-bottom:1px solid var(--hi);margin:3px 0}
+#off{position:fixed;inset:0;background:#000;color:#ff9a00;display:none;align-items:center;justify-content:center;text-align:center;font:20px/1.5 "Courier New",monospace;z-index:20000;padding:20px;cursor:pointer}
+#off.show{display:flex}
+@media (prefers-reduced-motion:no-preference){.win{animation:pop .12s ease-out}@keyframes pop{from{transform:scale(.96);opacity:.6}}}
+</style>
+</head>
+<body>
+<div id="desk"><div class="icons" id="icons"></div></div>
+<div id="tb" class="raised">
+  <button id="start" class="btn" aria-haspopup="true"><span aria-hidden="true">🪟</span>Start</button>
+  <div id="tasks"></div>
+  <div id="clock" class="sunken" role="timer"></div>
+</div>
+<div class="menu raised" id="menu"></div>
+<div id="off" role="button" tabindex="0">It’s now safe to turn off your computer.<br><small>(Click to turn it back on)</small></div>
+
+<script>
+const APPS={
+  about:{t:'About Me.txt',i:'📄',w:420,h:340,html:`<div class="doc sunken" style="margin:0;height:100%"><h2>Heorhii Sashniev</h2><p><b>QA Engineer</b> | Test Automation | SQL &amp; Performance Testing<br>Vancouver, BC</p><p>6+ years testing web-based gaming and lottery platforms in regulated environments. Functional, regression, API and performance testing, SQL Server backend validation, and test automation with Playwright (JavaScript) and Selenium (C#) in Agile/Scrum teams.</p><p><a href="mailto:gsashnev@gmail.com">gsashnev@gmail.com</a><br><a href="https://linkedin.com/in/heorhii-sashniev-b35aa3104" target="_blank" rel="noopener">LinkedIn</a><br><a href="https://github.com/EmeraldPhoenixDN" target="_blank" rel="noopener">GitHub</a></p><p>Double-click the icons on the desktop to see my experience, skills, projects and how to reach me.</p></div>`},
+  resume:{t:'Resume.doc',i:'💼',w:520,h:460,html:`<div class="doc"><h2>Experience</h2><h3>QA Engineer, Neogames (Aristocrat Interactive)</h3><small>October 2021 – Present</small><ul><li>Designed and rolled out an AI testing agent covering up to 75% of routine manual and automated QA tasks for the whole QA department.</li><li>Maintain Selenium (C#) and Playwright (JavaScript) tests covering 80% of regression scenarios, cutting manual regression effort by 76%.</li><li>Design and run JMeter performance tests, finding critical issues before release.</li><li>Test web gaming and lottery applications across multiple game engines, validating business logic, data integrity and transactions in SQL Server.</li><li>Analyze defects with developers, verify fixes and support hotfix releases.</li><li>Manage test cases and defects in Azure DevOps within an Agile team of 7.</li></ul>
+    <h3>Junior QA Engineer, Online Gaming Company (NDA)</h3><small>March 2020 – August 2021</small>
+    <ul><li>Manual and automated testing of browser-based games across multiple browsers and environments.</li><li>Reported defects with clear reproduction steps and maintained regression and release documentation.</li></ul>
+    <h2 style="margin-top:14px">Education</h2><h3>Master’s Degree in Computer Engineering</h3><small>Taras Shevchenko National University of Kyiv, 2020</small>
+    <p>Credential evaluation by WES.</p><h2 style="margin-top:14px">Languages</h2><p>Ukrainian and Russian (native), English (professional working proficiency).</p>
+    
+    
+    </div>`},
+  skills:{t:'Skills',i:'⚙️',w:420,h:400,html:`<div class="doc"><h3 style="margin-top:0">Testing</h3><p>Functional, regression, smoke, sanity, API, performance (JMeter)</p><h3>Test automation</h3><p>Playwright (JavaScript), Selenium WebDriver (C#)</p><h3>Databases</h3><p>Microsoft SQL Server, data integrity and transaction validation</p><h3>Tools</h3><p>Azure DevOps, Git, Visual Studio, WebStorm, Datadog, Coralogix, Fiddler, Chrome DevTools, JMeter, Codex, Claude Code</p><h3>Programming</h3><p>JavaScript, C#</p></div>`},
+  projects:{t:'My Projects',i:'📁',w:420,h:290,html:`<div class="files sunken" style="margin:0;height:100%"><div><a href="https://github.com/EmeraldPhoenixDN?tab=repositories" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><b>🐙</b>GitHub repos</a></div><div><b>🤖</b>AI testing agent</div><div><b>🧪</b>Regression suite</div><div><b>⏱️</b>JMeter tests</div><div><b>🌐</b>This website</div></div>`},
+  mail:{t:'New Message',i:'✉️',w:380,h:350,html:`<div class="doc form"><label for="mn">Your name</label><input id="mn" autocomplete="name"><label for="mm">Message</label><textarea id="mm" rows="6"></textarea><p style="margin-top:10px"><a class="btn" id="send" href="mailto:gsashnev@gmail.com" target="_top">Send</a></p></div>`}
+};
+const $=s=>document.querySelector(s),desk=$('#desk'),tasks=$('#tasks');
+let z=10,n=0,wins={};
+function icon(id,a){const b=document.createElement('button');b.className='icon';b.innerHTML=`<b aria-hidden="true">${a.i}</b><span>${a.t.replace(/\.\w+$/,'')}</span>`;
+  b.onclick=()=>{document.querySelectorAll('.icon').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');if(matchMedia('(pointer:coarse)').matches)open(id)};
+  b.ondblclick=()=>open(id);b.onkeydown=e=>{if(e.key==='Enter')open(id)};$('#icons').append(b)}
+Object.entries(APPS).forEach(([id,a])=>icon(id,a));
+const menu=$('#menu');
+menu.innerHTML=Object.entries(APPS).map(([id,a])=>`<button data-id="${id}"><span aria-hidden="true">${a.i}</span>${a.t.replace(/\.\w+$/,'')}</button>`).join('')+'<hr><button data-id="off"><span aria-hidden="true">🔌</span>Shut Down…</button>';
+menu.onclick=e=>{const b=e.target.closest('button');if(!b)return;menu.classList.remove('show');b.dataset.id==='off'?$('#off').classList.add('show'):open(b.dataset.id)};
+$('#start').onclick=e=>{e.stopPropagation();menu.classList.toggle('show')};
+document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.classList.remove('show')});
+$('#off').onclick=()=>$('#off').classList.remove('show');
+function focus(id){Object.entries(wins).forEach(([k,w])=>{const on=k===id;w.el.classList.toggle('act',on);w.btn.classList.toggle('on',on)});const w=wins[id];if(w){w.el.style.zIndex=++z}}
+function open(id){
+  if(wins[id]){const w=wins[id];w.el.style.display='flex';return focus(id)}
+  const a=APPS[id],el=document.createElement('div');el.className='win raised';
+  const W=Math.min(a.w,innerWidth-8),off=(n++%6)*26;
+  el.style.cssText=`width:${W}px;height:${a.h}px;left:${Math.max(4,Math.min(60+off,innerWidth-W-4))}px;top:${20+off}px`;
+  el.innerHTML=`<div class="bar"><span class="t">${a.i} ${a.t}</span><span class="c"><button data-a="min" aria-label="Minimize">_</button><button data-a="x" aria-label="Close">✕</button></span></div><div class="body">${a.html}</div>`;
+  desk.append(el);
+  const btn=document.createElement('button');btn.className='btn';btn.textContent=a.i+' '+a.t;tasks.append(btn);
+  wins[id]={el,btn};
+  btn.onclick=()=>{const w=wins[id];if(w.el.style.display==='none'||!w.el.classList.contains('act')){w.el.style.display='flex';focus(id)}else w.el.style.display='none',w.btn.classList.remove('on')};
+  el.addEventListener('pointerdown',()=>focus(id));
+  el.querySelector('[data-a=min]').onclick=e=>{e.stopPropagation();el.style.display='none';btn.classList.remove('on')};
+  el.querySelector('[data-a=x]').onclick=e=>{e.stopPropagation();el.remove();btn.remove();delete wins[id]};
+  const bar=el.querySelector('.bar');
+  bar.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const sx=e.clientX-el.offsetLeft,sy=e.clientY-el.offsetTop;bar.setPointerCapture(e.pointerId);
+    const mv=m=>{el.style.left=Math.max(-W+60,Math.min(m.clientX-sx,innerWidth-60))+'px';el.style.top=Math.max(0,Math.min(m.clientY-sy,desk.clientHeight-24))+'px'};
+    const up=()=>{bar.removeEventListener('pointermove',mv);bar.removeEventListener('pointerup',up)};bar.addEventListener('pointermove',mv);bar.addEventListener('pointerup',up)});
+  if(id==='mail'){const f=()=>{$('#send').href='mailto:gsashnev@gmail.com?subject='+encodeURIComponent('Hello from '+($('#mn').value||'your website'))+'&body='+encodeURIComponent($('#mm').value)};el.addEventListener('input',f)}
+  focus(id);
+}
+function tick(){$('#clock').textContent=new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
+tick();setInterval(tick,20000);
+open('about');
+</script>
+</body>
+</html>
